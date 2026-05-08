@@ -1,0 +1,38 @@
+[
+  {
+    "id": "31e8acdb-ae59-4de4-b669-6bf7f77c2373",
+    "ticket_id": "4ed79bb1-554d-43f2-af4d-82a6d26fcf14",
+    "user_id": "admin-001",
+    "amount": 500.0,
+    "method": "bKash",
+    "status": "success",
+    "created_at": "2026-03-01T21:40:36.364373"
+  },
+  {
+    "id": "61bdf889-447f-4f56-8cc7-a41114cc5379",
+    "ticket_id": "8a287d1b-3222-4b7b-be5a-c188e0ac51ff",
+    "user_id": "admin-001",
+    "amount": 2000.0,
+    "method": "Nagad",
+    "status": "success",
+    "created_at": "2026-03-01T21:51:44.185231"
+  },
+  {
+    "id": "3579bbab-1488-486a-ae30-0cfa8514eaee",
+    "ticket_id": "1d9f4aa1-5e87-4a23-92c0-3ec6dc789d48",
+    "user_id": "admin-001",
+    "amount": 3600.0,
+    "method": "Nagad",
+    "status": "success",
+    "created_at": "2026-03-02T15:59:25.104225"
+  },
+  {
+    "id": "84664703-df58-4a12-b681-e39137b0807f",
+    "ticket_id": "7318e250-f1c0-4ad0-b951-36ba8fadaa41",
+    "user_id": "cc57bd42-4327-4dff-b214-8299a37bea9f",
+    "amount": 1000.0,
+    "method": "Card",
+    "status": "success",
+    "created_at": "2026-03-02T16:06:05.097923"
+  }
+]

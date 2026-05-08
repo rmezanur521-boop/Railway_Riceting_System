@@ -1,0 +1,68 @@
+[
+  {
+    "id": "f2dd9097-e318-4c53-974d-f7f721154f23",
+    "train_id": "af84b8cb-f3fe-4336-b283-e0009548f2ad",
+    "from_station": "Cox's Bazar",
+    "to_station": "Chittagong",
+    "departure_time": "10:00",
+    "arrival_time": "12:00",
+    "date": "2026-03-05",
+    "available_seats": 197,
+    "price": 500.0
+  },
+  {
+    "id": "5c29a24e-f856-45f1-80c7-0a184ff062ec",
+    "train_id": "e35d6d3d-69db-495b-8f0e-6b6c4eeb4ee0",
+    "from_station": "Chittagong",
+    "to_station": "Dhaka",
+    "departure_time": "12:00",
+    "arrival_time": "14:00",
+    "date": "2026-03-05",
+    "available_seats": 194,
+    "price": 400.0
+  },
+  {
+    "id": "f61e755c-666e-476e-b4c7-022624d9c9a8",
+    "train_id": "97c9d106-98fd-4aaf-8eb1-77accbc43aed",
+    "from_station": "Cox's Bazar",
+    "to_station": "Chittagong",
+    "departure_time": "14:00",
+    "arrival_time": "16:30",
+    "date": "2026-03-05",
+    "available_seats": 50,
+    "price": 700.0
+  },
+  {
+    "id": "1f8fd196-984d-4033-b633-64b7c720f790",
+    "train_id": "087f0db5-b644-47d9-85bc-955889278223",
+    "from_station": "Cox's Bazar",
+    "to_station": "Dhaka",
+    "departure_time": "06:01",
+    "arrival_time": "23:47",
+    "date": "2026-03-05",
+    "available_seats": 800,
+    "price": 1200.0
+  },
+  {
+    "id": "61a42bd4-0cdb-4b2b-b7b2-c029a3d5d646",
+    "train_id": "63afa6ca-478d-408a-9bb9-964ff9644538",
+    "from_station": "Cox's Bazar",
+    "to_station": "Chittagong",
+    "departure_time": "09:00",
+    "arrival_time": "12:00",
+    "date": "2026-03-05",
+    "available_seats": 39,
+    "price": 300.0
+  },
+  {
+    "id": "b8cb6f73-3ac6-4c31-baf4-92000d90612e",
+    "train_id": "087f0db5-b644-47d9-85bc-955889278223",
+    "from_station": "Sylhet",
+    "to_station": "Rajshahi",
+    "departure_time": "16:00",
+    "arrival_time": "18:00",
+    "date": "2026-03-05",
+    "available_seats": 188,
+    "price": 500.0
+  }
+]

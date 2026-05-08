@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Book Ticket{% endblock %}
+{% block content %}
+
+<h2 class="mb-4"><i class="fas fa-ticket-alt me-2"></i>Book Your Ticket</h2>
+
+<div class="row">
+    <div class="col-md-5 mb-4">
+        <div class="card shadow">
+            <img src="{{ url_for('static', filename='images/trains/' + (train['image'] if train else 'default.jpg')) }}"
+                 class="card-img-top booking-train-img"
+                 onerror="this.src='https://placehold.co/600x300/1a1a2e/white?text=Train'"
+                 alt="Train">
+            <div class="card-body">
+                <h5 class="card-title">{{ train['name'] if train else 'Train' }}</h5>
+                <p class="mb-1">
+                    <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                    <strong>{{ schedule['from_station'] }}</strong>
+                    →
+                    <strong>{{ schedule['to_station'] }}</strong>
+                </p>
+                <p class="mb-1">
+                    <i class="fas fa-clock text-primary me-2"></i>
+                    {{ schedule['departure_time'] }} → {{ schedule['arrival_time'] }}
+                </p>
+                <p class="mb-1">
+                    <i class="fas fa-calendar text-success me-2"></i>
+                    {{ schedule['date'] }}
+                </p>
+                <p class="mb-0">
+                    <i class="fas fa-chair text-warning me-2"></i>
+                    {{ schedule['available_seats'] }} seats available
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow p-4">
+            <h5 class="mb-4">Booking Details</h5>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Number of Passengers</label>
+                    <input type="number" name="passengers" class="form-control"
+                           min="1" max="{{ schedule['available_seats'] }}"
+                           value="1" id="passengers" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Seat Class</label>
+                    <select name="seat_class" class="form-select" id="seat_class">
+                        <option value="Economy">
+                            Economy — ৳{{ schedule['price'] }}
+                        </option>
+                        <option value="Business">
+                            Business — ৳{{ (schedule['price'] * 1.5)|int }}
+                        </option>
+                        <option value="First Class">
+                            First Class — ৳{{ (schedule['price'] * 2)|int }}
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+                    <select name="payment_method" class="form-select">
+                        <option value="Card">Credit / Debit Card</option>
+                        <option value="bKash">bKash</option>
+                        <option value="Nagad">Nagad</option>
+                        <option value="Cash">Cash on Station</option>
+                    </select>
+                </div>
+                <div class="alert alert-info">
+                    <strong>Base Price:</strong>
+                    ৳<span id="base_price">{{ schedule['price'] }}</span> per seat<br>
+                    <strong>Estimated Total:</strong>
+                    ৳<span id="total_price">{{ schedule['price'] }}</span>
+                </div>
+                <button type="submit" class="btn btn-success w-100 btn-lg">
+                    <i class="fas fa-check-circle me-2"></i>Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const basePrice = {{ schedule['price'] }};
+const multipliers = {'Economy': 1.0, 'Business': 1.5, 'First Class': 2.0};
+
+function updatePrice() {
+    const passengers = parseInt(document.getElementById('passengers').value) || 1;
+    const seatClass = document.getElementById('seat_class').value;
+    const total = basePrice * passengers * multipliers[seatClass];
+    document.getElementById('total_price').textContent = total.toFixed(0);
+}
+document.getElementById('passengers').addEventListener('input', updatePrice);
+document.getElementById('seat_class').addEventListener('change', updatePrice);
+</script>
+
+{% endblock %}
+```
+
+---
+
+### STEP 6 — Server restart করো
+```
+Ctrl+C
+python app.py
+```
+
+---
+
+### ✅ এখন যা কাজ করবে
+```
+Admin Panel  → Train Image upload → Choose File button → Desktop থেকে ছবি বেছে নাও
+Search Page  → Train এর ছবি দেখাবে
+Booking Page → Train এর ছবি দেখাবে

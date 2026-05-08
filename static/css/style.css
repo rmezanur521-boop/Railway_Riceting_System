@@ -1,0 +1,58 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.hero-section {
+    padding: 80px 20px;
+}
+
+.feature-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.train-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.train-card:hover {
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15) !important;
+}
+
+.train-img {
+    height: 100%;
+    min-height: 160px;
+    object-fit: cover;
+}
+
+.booking-train-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+footer {
+    margin-top: 60px;
+}

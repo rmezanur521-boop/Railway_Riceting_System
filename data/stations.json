@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "name": "Dhaka Station",
+    "code": "DHK",
+    "city": "Dhaka"
+  },
+  {
+    "id": "2",
+    "name": "Chittagong Station",
+    "code": "CTG",
+    "city": "Chittagong"
+  },
+  {
+    "id": "3",
+    "name": "Sylhet Station",
+    "code": "SYL",
+    "city": "Sylhet"
+  },
+  {
+    "id": "4",
+    "name": "Rajshahi Station",
+    "code": "RJH",
+    "city": "Rajshahi"
+  },
+  {
+    "id": "5",
+    "name": "Khulna Station",
+    "code": "KHN",
+    "city": "Khulna"
+  },
+  {
+    "id": "6",
+    "name": "Cox's Bazar Station",
+    "code": "COX",
+    "city": "Cox's Bazar"
+  }
+]

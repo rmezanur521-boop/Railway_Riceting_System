@@ -1,0 +1,62 @@
+[
+  {
+    "id": "af84b8cb-f3fe-4336-b283-e0009548f2ad",
+    "name": "Turna Nishita Express",
+    "train_number": "SB-204",
+    "total_seats": 200,
+    "seat_classes": [
+      "Economy",
+      "Business",
+      "First Class"
+    ],
+    "image": "6332adb9_WhatsApp_Image_2026-03-01_at_9.34.37_PM_1.jpeg"
+  },
+  {
+    "id": "e35d6d3d-69db-495b-8f0e-6b6c4eeb4ee0",
+    "name": "Padma Express",
+    "train_number": "SM-440",
+    "total_seats": 100,
+    "seat_classes": [
+      "Economy",
+      "Business",
+      "First Class"
+    ],
+    "image": "f245f262_WhatsApp_Image_2026-03-01_at_9.34.39_PM.jpeg"
+  },
+  {
+    "id": "97c9d106-98fd-4aaf-8eb1-77accbc43aed",
+    "name": "Subarna Express",
+    "train_number": "Sb-100",
+    "total_seats": 60,
+    "seat_classes": [
+      "Economy",
+      "Business",
+      "First Class"
+    ],
+    "image": "e2983d4e_WhatsApp_Image_2026-03-01_at_9.34.38_PM_1.jpeg"
+  },
+  {
+    "id": "087f0db5-b644-47d9-85bc-955889278223",
+    "name": "Chattala Express",
+    "train_number": "SB-104",
+    "total_seats": 35,
+    "seat_classes": [
+      "Economy",
+      "Business",
+      "First Class"
+    ],
+    "image": "311e0662_WhatsApp_Image_2026-03-01_at_9.34.38_PM.jpeg"
+  },
+  {
+    "id": "63afa6ca-478d-408a-9bb9-964ff9644538",
+    "name": "Mohanagar Express",
+    "train_number": "MS-512",
+    "total_seats": 39,
+    "seat_classes": [
+      "Economy",
+      "Business",
+      "First Class"
+    ],
+    "image": "b2a3c852_WhatsApp_Image_2026-03-01_at_9.34.37_PM.jpeg"
+  }
+]

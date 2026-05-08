@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Home — RailExpress{% endblock %}
+{% block content %}
+
+<div class="hero-section text-white text-center py-5 mb-5 rounded-3"
+     style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+    <h1 class="display-4 fw-bold"><i class="fas fa-train me-3"></i>RailExpress</h1>
+    <p class="lead">Book your train tickets fast, easy and secure</p>
+    <a href="{{ url_for('train.search') }}" class="btn btn-warning btn-lg mt-3 px-5">
+        <i class="fas fa-search me-2"></i>Search Trains
+    </a>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card p-4 h-100">
+            <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+            <h5>Fast Booking</h5>
+            <p>Book tickets in under 2 minutes with our streamlined process.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card p-4 h-100">
+            <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+            <h5>Secure Payment</h5>
+            <p>Your payment information is always protected and encrypted.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card p-4 h-100">
+            <i class="fas fa-ticket-alt fa-3x text-primary mb-3"></i>
+            <h5>Instant Confirmation</h5>
+            <p>Receive your booking confirmation immediately after payment.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

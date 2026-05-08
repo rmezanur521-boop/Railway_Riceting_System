@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="mb-4"><i class="fas fa-cogs me-2"></i>Admin Dashboard</h2>
+
+<!-- Stats -->
+<div class="row text-center mb-4">
+    <div class="col-md-3">
+        <div class="card bg-dark text-white p-3">
+            <h3>{{ trains|length }}</h3><p>Trains</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3">
+            <h3>{{ schedules|length }}</h3><p>Schedules</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h3>{{ tickets|length }}</h3><p>Tickets Booked</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark p-3">
+            <h3>{{ stations|length }}</h3><p>Stations</p>
+        </div>
+    </div>
+</div>
+
+<!-- Add Train -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-dark text-white fw-bold">
+        <i class="fas fa-plus me-2"></i>Add New Train
+    </div>
+    <div class="card-body">
+        <form method="POST"
+              action="{{ url_for('admin.add_train') }}"
+              enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">
+                        Train Name <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" name="name" class="form-control"
+                           placeholder="e.g. Sonar Bangla Express" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">
+                        Train Number <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" name="train_number" class="form-control"
+                           placeholder="e.g. SB-101" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">
+                        Total Seats <span class="text-danger">*</span>
+                    </label>
+                    <input type="number" name="total_seats" class="form-control"
+                           value="200" min="10" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">
+                        Train Image <span class="text-danger">*</span>
+                    </label>
+                    <input type="file"
+                           name="image"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.gif"
+                           required
+                           id="imageInput">
+                    <small class="text-muted">JPG, PNG, GIF — Max 5MB</small>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-dark w-100">
+                        <i class="fas fa-plus me-1"></i>Add Train
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Preview -->
+            <div class="row mt-3" id="previewContainer" style="display:none !important;">
+                <div class="col-md-3">
+                    <p class="mb-1 fw-bold text-success">
+                        <i class="fas fa-eye me-1"></i>Preview:
+                    </p>
+                    <img id="imagePreview" src="" alt="Preview"
+                         class="img-thumbnail"
+                         style="height:100px; object-fit:cover;">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Schedule -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white fw-bold">
+        <i class="fas fa-calendar-plus me-2"></i>Add New Schedule
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('admin.add_schedule') }}">
+            <div class="row g-2">
+                <div class="col-md-2">
+                    <label class="form-label">Train</label>
+                    <select name="train_id" class="form-select" required>
+                        <option value="">Select Train</option>
+                        {% for t in trains %}
+                        <option value="{{ t.id }}">{{ t.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">From</label>
+                    <select name="from_station" class="form-select" required>
+                        <option value="">From Station</option>
+                        {% for s in stations %}
+                        <option value="{{ s.city }}">{{ s.city }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">To</label>
+                    <select name="to_station" class="form-select" required>
+                        <option value="">To Station</option>
+                        {% for s in stations %}
+                        <option value="{{ s.city }}">{{ s.city }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label">Departure</label>
+                    <input type="time" name="departure_time" class="form-control" required>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label">Arrival</label>
+                    <input type="time" name="arrival_time" class="form-control" required>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="date" class="form-control" required>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label">Seats</label>
+                    <input type="number" name="available_seats"
+                           class="form-control" value="200" min="1">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label">Price ৳</label>
+                    <input type="number" name="price"
+                           class="form-control" value="500" min="1">
+                </div>
+                <div class="col-md-1 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Add</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Trains Table -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-dark text-white fw-bold">
+        <i class="fas fa-train me-2"></i>All Trains
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Number</th>
+                    <th>Total Seats</th>
+                    <th>Classes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in trains %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename='images/trains/' + t.image) }}"
+                             alt="{{ t.name }}"
+                             style="height:50px; width:80px; object-fit:cover; border-radius:6px;"
+                             onerror="this.src='https://placehold.co/80x50/1a1a2e/white?text=Train'">
+                    </td>
+                    <td class="fw-bold">{{ t.name }}</td>
+                    <td><span class="badge bg-secondary">{{ t.train_number }}</span></td>
+                    <td>{{ t.total_seats }}</td>
+                    <td>
+                        {% for c in t.seat_classes %}
+                        <span class="badge bg-info text-dark me-1">{{ c }}</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not trains %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        No trains added yet.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Schedules Table -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white fw-bold">
+        <i class="fas fa-calendar me-2"></i>All Schedules
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Train</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Date</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Seats</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in schedules %}
+                {% set train_name = '' %}
+                {% for t in trains %}
+                    {% if t.id == s.train_id %}
+                        {% set train_name = t.name %}
+                    {% endif %}
+                {% endfor %}
+                <tr>
+                    <td>{{ train_name or s.train_id[:8] }}</td>
+                    <td>{{ s.from_station }}</td>
+                    <td>{{ s.to_station }}</td>
+                    <td>{{ s.date }}</td>
+                    <td>{{ s.departure_time }}</td>
+                    <td>{{ s.arrival_time }}</td>
+                    <td><span class="badge bg-success">{{ s.available_seats }}</span></td>
+                    <td class="fw-bold text-success">৳{{ s.price }}</td>
+                </tr>
+                {% endfor %}
+                {% if not schedules %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-3">
+                        No schedules added yet.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+document.getElementById('imageInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            document.getElementById('imagePreview').src = event.target.result;
+            document.getElementById('previewContainer').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+{% endblock %}
